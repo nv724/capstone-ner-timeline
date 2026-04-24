@@ -1,0 +1,49 @@
+======================================================================
+  NER TIMELINE PROJECT — EVALUATION REPORT
+======================================================================
+
+
+1. TOKEN-LEVEL NER METRICS (DistilBERT)
+--------------------------------------------------
+(Run train_distilbert.py to generate NER metrics)
+
+
+2. TOKEN-LEVEL NER METRICS (BiLSTM-CRF)
+--------------------------------------------------
+(Run train_bilstm.py to generate NER metrics)
+
+
+3. TIMELINE EVALUATION
+--------------------------------------------------
+
+  SpaCy Baseline:
+    num_predicted_entries: 420
+    num_reference_entries: 420
+    year_precision: 1.0
+    year_recall: 1.0
+    year_f1: 1.0
+    chronologically_sorted: True
+    unique_years_predicted: 79
+    unique_years_reference: 79
+
+  DistilBERT:
+    num_predicted_entries: 473
+    num_reference_entries: 420
+    year_precision: 1.0
+    year_recall: 1.0
+    year_f1: 1.0
+    chronologically_sorted: True
+    unique_years_predicted: 79
+    unique_years_reference: 79
+
+  BiLSTM-CRF:
+    num_predicted_entries: 439
+    num_reference_entries: 420
+    year_precision: 1.0
+    year_recall: 0.9747
+    year_f1: 0.9872
+    chronologically_sorted: True
+    unique_years_predicted: 77
+    unique_years_reference: 79
+
+======================================================================

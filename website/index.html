@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NER Historical Timeline — Capstone Project</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #faf8f5;
+    --fg: #1a1a1a;
+    --accent: #8b4513;
+    --accent2: #c17d3e;
+    --muted: #6b6b6b;
+    --border: #d4cfc7;
+    --card: #fff;
+    --code-bg: #f0ece4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.7;
+    font-size: 17px;
+  }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+  header {
+    border-bottom: 3px solid var(--accent);
+    padding: 48px 0 32px;
+    margin-bottom: 48px;
+  }
+  header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+    color: var(--accent);
+  }
+  header .subtitle { font-size: 1.05rem; color: var(--muted); font-weight: 300; }
+  header .meta { margin-top: 16px; font-size: 0.9rem; color: var(--muted); }
+  header .meta span { margin-right: 24px; }
+
+  h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    color: var(--accent);
+  }
+
+  h3 { font-size: 1.1rem; font-weight: 600; margin: 28px 0 10px; }
+
+  p { margin-bottom: 16px; }
+
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  a:hover { color: var(--accent2); }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin: 20px 0; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+
+  .metric-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px;
+    text-align: center;
+  }
+  .metric-card .value { font-size: 2rem; font-weight: 700; color: var(--accent); }
+  .metric-card .label { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.95rem;
+  }
+  th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { font-weight: 600; background: var(--code-bg); }
+  tr:hover { background: rgba(139,69,19,0.03); }
+
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85em;
+    background: var(--code-bg);
+    padding: 2px 6px;
+    border-radius: 3px;
+  }
+
+  pre {
+    background: #2b2b2b;
+    color: #e0e0e0;
+    padding: 20px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin: 16px 0;
+  }
+
+  .timeline-sample {
+    border-left: 3px solid var(--accent);
+    padding-left: 20px;
+    margin: 20px 0;
+  }
+  .timeline-sample .entry { margin-bottom: 12px; }
+  .timeline-sample .year {
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 1.1rem;
+    margin-right: 8px;
+  }
+  .timeline-sample .text { color: var(--muted); font-size: 0.92rem; }
+
+  .diagram {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 24px;
+    text-align: center;
+    margin: 20px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    line-height: 1.8;
+    white-space: pre;
+    overflow-x: auto;
+  }
+
+  .figures {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .figures figure {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px;
+    text-align: center;
+  }
+  .figures img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+  }
+  .figures figcaption {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+  @media (max-width: 640px) { .figures { grid-template-columns: 1fr; } }
+
+  .files-list { list-style: none; }
+  .files-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .files-list li code { flex-shrink: 0; }
+  .files-list li span { color: var(--muted); font-size: 0.9rem; }
+
+  footer {
+    margin-top: 64px;
+    padding: 24px 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<header>
+  <h1>Performing Named Entity Recognition on Historical Text to Build Historical Timelines</h1>
+  <div class="subtitle">Capstone Project &mdash; CIS 9995</div>
+  <div class="meta">
+    <span><strong>Student:</strong> Nitin Vadnala</span>
+    <span><strong>Advisor:</strong> Prof. Pei Wang</span>
+    <span><strong>Term:</strong> Spring 2026</span>
+  </div>
+</header>
+
+<h2>1. Problem &amp; Motivation</h2>
+<p>
+Historians and researchers frequently need to extract key events, dates, and figures from large volumes of unstructured historical text. This project automates that process using Named Entity Recognition (NER) &mdash; a core NLP task that identifies and classifies entities such as people, organizations, locations, and dates within text.
+</p>
+<p>
+Given a historical text as input, the system identifies all temporal entities, associates them with their contextual sentences, and produces a chronologically ordered timeline. Two deep learning architectures are implemented and compared against a SpaCy pretrained baseline.
+</p>
+
+<h2>2. System Architecture</h2>
+<div class="diagram">
+&#9484;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9488;     &#9484;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9488;     &#9484;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9488;     &#9484;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9488;
+&#9474;  Raw Text    &#9474;&#9472;&#9472;&#9472;&#9472;&#9654;&#9474;  Preprocessing   &#9474;&#9472;&#9472;&#9472;&#9472;&#9654;&#9474;  NER Model    &#9474;&#9472;&#9472;&#9472;&#9472;&#9654;&#9474;  Timeline    &#9474;
+&#9474;  (OpenStax   &#9474;     &#9474;  &#8226; Tokenization  &#9474;     &#9474;  &#8226; DistilBERT &#9474;     &#9474;  Generation  &#9474;
+&#9474;   Textbook)  &#9474;     &#9474;  &#8226; BIO Tagging   &#9474;     &#9474;  &#8226; BiLSTM-CRF &#9474;     &#9474;  &#8226; Extract   &#9474;
+&#9474;              &#9474;     &#9474;  &#8226; Padding       &#9474;     &#9474;  &#8226; SpaCy base &#9474;     &#9474;  &#8226; Sort      &#9474;
+&#9492;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9496;     &#9492;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9496;     &#9492;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9496;     &#9492;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9496;</div>
+
+<h2>3. Methodology</h2>
+
+<h3>3.1 Data Preparation</h3>
+<p>
+The training dataset consists of news articles processed through SpaCy's pretrained NER model to generate BIO-formatted labels. Each token is tagged with one of: <code>B-DATE</code>, <code>I-DATE</code>, <code>B-PERSON</code>, <code>I-PERSON</code>, <code>B-GPE</code>, <code>I-GPE</code>, <code>B-ORG</code>, <code>I-ORG</code>, and several other entity types, following the standard BIO (Begin-Inside-Outside) tagging scheme. The complete tag set consists of 37 tags. The testing dataset is drawn from five chapters of the U.S. History (OpenStax) textbook covering approximately 145 pages spanning the 1600s to the 1900s.
+</p>
+
+<h3>3.2 DistilBERT for Token Classification</h3>
+<p>
+A DistilBERT transformer encoder is fine-tuned with a dropout layer and linear classification head for token-level NER. Subword tokenization is handled via label alignment &mdash; only the first subword of each original word receives the ground-truth label; subsequent subwords are masked with <code>-100</code> so they don't contribute to the loss. Training uses AdamW with linear warmup scheduling, gradient clipping, and early stopping based on validation F1.
+</p>
+
+<h3>3.3 BiLSTM-CRF</h3>
+<p>
+A Bidirectional LSTM with a Conditional Random Field (CRF) output layer. The input representation concatenates word embeddings with character-level CNN embeddings, capturing both semantic meaning and morphological features (useful for recognizing date patterns like "1848"). The CRF layer enforces valid BIO transition constraints during decoding via the Viterbi algorithm, preventing impossible tag sequences.
+</p>
+
+<h3>3.4 Timeline Generation</h3>
+<p>
+After NER inference, all tokens tagged as <code>B-DATE</code> / <code>I-DATE</code> are extracted and grouped into entity spans. A date parser extracts four-digit years from each span, handling formats including "1848", "March 1848", "July 4, 1776", and decade references. Each year is paired with its source sentence, deduplicated, and sorted chronologically.
+</p>
+
+<h2>4. Results</h2>
+
+<h3>4.1 Training Loss Curves</h3>
+<div class="figures">
+  <figure>
+    <img src="distilbert_loss.png" alt="DistilBERT Training and Validation Loss">
+    <figcaption>Figure 1: DistilBERT loss over 8 epochs. Fast convergence by epoch 2, validation stabilizes near 0.11.</figcaption>
+  </figure>
+  <figure>
+    <img src="bilstm_loss.png" alt="BiLSTM-CRF Training and Validation Loss">
+    <figcaption>Figure 2: BiLSTM-CRF loss over 20 epochs. Smooth, steady convergence with close train/val tracking.</figcaption>
+  </figure>
+</div>
+
+<h3>4.2 Timeline Evaluation</h3>
+<div class="grid">
+  <div class="metric-card">
+    <div class="value">79/79</div>
+    <div class="label">DistilBERT: Years Found</div>
+  </div>
+  <div class="metric-card">
+    <div class="value">77/79</div>
+    <div class="label">BiLSTM-CRF: Years Found</div>
+  </div>
+  <div class="metric-card">
+    <div class="value">100%</div>
+    <div class="label">All Timelines Sorted Correctly</div>
+  </div>
+</div>
+
+<table>
+  <thead>
+    <tr><th>Model</th><th>Entries</th><th>Years</th><th>Precision</th><th>Recall</th><th>F1</th><th>Sorted</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>SpaCy (baseline)</td><td>420</td><td>79/79</td><td>1.000</td><td>1.000</td><td>1.000</td><td>Yes</td></tr>
+    <tr><td>DistilBERT</td><td>473</td><td>79/79</td><td>1.000</td><td>1.000</td><td>1.000</td><td>Yes</td></tr>
+    <tr><td>BiLSTM-CRF</td><td>439</td><td>77/79</td><td>1.000</td><td>0.975</td><td>0.987</td><td>Yes</td></tr>
+  </tbody>
+</table>
+<p>
+DistilBERT matched SpaCy perfectly on year coverage and produced even more timeline entries (473 vs. 420), capturing additional contextual sentences per date. The BiLSTM-CRF achieved an F1 of 0.987 with perfect precision, missing only 2 of 79 years.
+</p>
+
+<h3>4.3 Sample Timeline Output</h3>
+<div class="timeline-sample">
+  <div class="entry"><span class="year">1848</span><span class="text">Women had first formulated their demand for the right to vote in the Declaration of Sentiments at a convention in Seneca Falls, New York in 1848...</span></div>
+  <div class="entry"><span class="year">1859</span><span class="text">Charles Darwin had first published his theory of natural selection in 1859...</span></div>
+  <div class="entry"><span class="year">1890</span><span class="text">In his book How the Other Half Lives (1890), journalist Jacob Riis used photojournalism to capture the dismal living conditions in working-class tenements...</span></div>
+  <div class="entry"><span class="year">1895</span><span class="text">In a speech at the Cotton States and International Exposition in Atlanta in 1895, Washington proposed what came to be known as the Atlanta Compromise...</span></div>
+  <div class="entry"><span class="year">1898</span><span class="text">Congress received McKinley's war message and on April 19, 1898, they officially recognized Cuba's independence...</span></div>
+</div>
+
+<h2>5. Key Improvements</h2>
+<table>
+  <thead><tr><th>Aspect</th><th>Previous</th><th>Current</th></tr></thead>
+  <tbody>
+    <tr><td>Tagging Scheme</td><td>Flat tags (PERSON, DATE, O)</td><td>BIO scheme (B-DATE, I-DATE, O)</td></tr>
+    <tr><td>DistilBERT</td><td>Basic linear head</td><td>Dropout + warmup scheduler + subword alignment</td></tr>
+    <tr><td>LSTM Model</td><td>2 training examples, no CRF</td><td>Full BiLSTM-CRF with char-CNN embeddings</td></tr>
+    <tr><td>Evaluation</td><td>Manual comparison of ~10 dates</td><td>Automated metrics on 420+ entries</td></tr>
+    <tr><td>Date Parsing</td><td>Only YYYY format</td><td>Multiple formats, decade references</td></tr>
+    <tr><td>Code</td><td>Notebooks with hardcoded paths</td><td>Modular Python package with config</td></tr>
+  </tbody>
+</table>
+
+<h2>6. How to Run</h2>
+<pre>
+# Install dependencies
+pip install -r requirements.txt
+python -m spacy download en_core_web_sm
+
+# Full pipeline (train + generate + evaluate)
+python run_all.py
+
+# SpaCy baseline only (no GPU needed)
+python run_all.py --spacy-only
+
+# Run steps individually
+python utils/preprocessing.py
+python train_distilbert.py
+python train_bilstm.py
+python generate_timeline.py
+python evaluate_models.py
+</pre>
+
+<h2>7. Project Files</h2>
+<ul class="files-list">
+  <li><code>config.py</code> <span>Hyperparameters and paths</span></li>
+  <li><code>models/distilbert_ner.py</code> <span>DistilBERT token classification model</span></li>
+  <li><code>models/bilstm_crf.py</code> <span>BiLSTM-CRF with character CNN</span></li>
+  <li><code>utils/preprocessing.py</code> <span>Data loading, BIO tagging, datasets</span></li>
+  <li><code>utils/evaluation.py</code> <span>seqeval-based NER metrics + timeline metrics</span></li>
+  <li><code>utils/timeline.py</code> <span>Entity extraction and chronological ordering</span></li>
+  <li><code>train_distilbert.py</code> <span>Training script for DistilBERT</span></li>
+  <li><code>train_bilstm.py</code> <span>Training script for BiLSTM-CRF</span></li>
+  <li><code>generate_timeline.py</code> <span>Inference and timeline generation</span></li>
+  <li><code>evaluate_models.py</code> <span>Model comparison and report</span></li>
+  <li><code>run_all.py</code> <span>End-to-end pipeline</span></li>
+  <li><code>data/</code> <span>Training and testing datasets</span></li>
+  <li><code>outputs/</code> <span>Generated timelines and evaluation reports</span></li>
+</ul>
+
+<h2>8. Report &amp; Source Code</h2>
+<p>
+  <strong>Project Report (PDF):</strong> <a href="Capstone_Report_NitinVadnala.pdf">Download Report</a><br>
+  <strong>Source Code:</strong> <a href="https://github.com/YOURUSERNAME/capstone-ner-timeline">GitHub Repository</a>
+  <br><em style="font-size: 0.9rem; color: var(--muted);">(Replace the GitHub link above with your actual repository URL)</em>
+</p>
+
+<h2>9. References</h2>
+<p>
+Chang, A. X. &amp; Manning, C. D. (2012). SUTime: A Library for Recognizing and Normalizing Time Expressions. <em>LREC 2012</em>.<br><br>
+Devlin, J., Chang, M., Lee, K., &amp; Toutanova, K. (2019). BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. <em>NAACL 2019</em>.<br><br>
+Huang, Z., Xu, W., &amp; Yu, K. (2015). Bidirectional LSTM-CRF Models for Sequence Tagging. <em>arXiv:1508.01991</em>.<br><br>
+Lafferty, J., McCallum, A., &amp; Pereira, F. (2001). Conditional Random Fields: Probabilistic Models for Segmenting and Labeling Sequence Data. <em>ICML 2001</em>.<br><br>
+Sanh, V., Debut, L., Chaumond, J., &amp; Wolf, T. (2019). DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter. <em>arXiv:1910.01108</em>.<br><br>
+Stroetgen, J. &amp; Gertz, M. (2012). Temporal Tagging on Different Domains: Challenges, Strategies, and Gold Standards. <em>LREC 2012</em>.
+</p>
+
+<footer>
+  Nitin Vadnala &middot; CIS 9995 Capstone &middot; Temple University &middot; 2026
+</footer>
+
+</div>
+</body>
+</html>
